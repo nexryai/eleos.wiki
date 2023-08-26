@@ -103,3 +103,65 @@ ports:
 `allow*`で複数の条件を同時に指定したときの挙動に注意してください。
  - `allowIP`と`allowCountry`を同時に定義した場合、どちらかに該当すればアクセスは許可されます。
  - `allowInterface`が設定されている場合、いかなる場合でも`allowInterface`を満たさなければアクセスは許可されません。
+
+## `router`
+Tips: 詳細な解説は[このページ](https://github.com/nexryai/lance-light/wiki/Build-Home-Router-with-LanceLight)で確認できます。
+
+#### `configAsRouter`
+ルーター機能を有効にします
+
+#### `wanInterface`
+ホストのWAN側として扱うインターフェイスを定義します
+
+#### `privateNetworks` `lanInterfaces`
+プライベートネットワークのCIDRとそのインターフェイスを設定します
+
+#### `forceDNS`
+LAN内のデバイスに指定したDNSの使用を強制します。  
+Pi-HoleやAdGuard Homeの使用時に役立ちます。
+
+#### `customRoutes`
+許可するカスタムルートを定義します。  
+LAN→WAN以外も許可したいとき（例えばVPNからLANへのアクセスを許可したい場合）などに使います。  
+以下の例では`wg0`に接続された`10.0.10.0/24`のデバイスが`192.168.10.0/24`にアクセスすることを許可しています。
+
+```
+  customRoutes:
+    - allowIP: "10.0.10.0/24"
+      allowInterface: "wg1"
+      allowDST: "192.168.10.0/24"
+```
+
+## `nat`
+```
+nat:
+  - interface: "wg0"
+    # 許可するIP（必須: どこでもいいときは0.0.0.0/0）
+    allowIP: "10.0.0.0/24"
+
+    # 宛先IPがどこに向いている場合にNATするかを定義する（通常はこのデバイスのローカルIP、VPS環境などの場合はグローバルIP）
+    dstIP: "10.0.0.1"
+
+    # どのポートにどのプロトコルで来たらNATするかを定義する
+    dstPort: "53"
+    proto: "udp"
+
+    # どこにNATするかを設定
+    natTo: "192.168.1.100:53"
+```
+
+#### `interface`
+どのインターフェイスに着信したらNATするかを定義します
+
+#### `allowIP`
+許可するクライアントIPアドレス
+
+#### `dstIP`
+宛先IPがどこに向いている場合にNATするかを定義します。  
+通常はこのデバイスのローカルIP、VPS環境などの場合はグローバルIPになります。
+
+#### `dstPort` `proto`
+どのポートにどのプロトコルで来たらNATするかを定義します。
+
+#### `natTo`
+NAT先を`[IPアドレス]:[ポート]`の形で設定します。
