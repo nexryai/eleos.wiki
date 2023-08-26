@@ -53,7 +53,7 @@ router:
 ```
 
 #### Step2. 設定を適用する
-ToDo
+`sudo llfctl apply`
 
 #### Step3. DHCPとDNSサーバーを構築する
 AdGuard Homeなどを使用しDHCPサーバーとDNSを建ててください。ここでは詳細な説明は省きますがAdGuard HomeのDHCP機能を使うと簡単です。
