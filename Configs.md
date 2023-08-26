@@ -70,18 +70,27 @@ Lance Networkを使用したアグレッシブな保護機能を有効化しま�
 
 ### example
 ```
+ipset:
+  - name: "TRUSTED"
+    ip:
+      - 192.168.1.100
+      - 10.0.0.3
+
 ports:
+  # Cloudflare経由での80ポートと443ポートへのアクセスを許可する。
   - port: 80
     allowIP: "cloudflare"
 
   - port: 443
     allowIP: "cloudflare"
 
+  # 22ポートへの192.168.1.100、10.0.0.3、および日本国からのTCPでのアクセスを許可する
   - port: 22
     proto: "tcp"
     allowIP: "$TRUSTED"
     allowCountry: "jp"
 
+  # 3000ポートへのeth0への着信かつクライアントが192.168.1.0/24なアクセスを許可する
   - port: 3000
     allowIP: "192.168.1.0/24"
     allowInterface: "eth1"
