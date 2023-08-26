@@ -65,3 +65,41 @@ Lance Networkを使用したアグレッシブな保護機能を有効化しま�
     # 防弾ホスティングのIPアドレスをブロックする
     blockBulletproofIP: true
 ```
+
+## `ports`
+
+### example
+```
+ports:
+  - port: 80
+    allowIP: "cloudflare"
+
+  - port: 443
+    allowIP: "cloudflare"
+
+  - port: 22
+    proto: "tcp"
+    allowIP: "$TRUSTED"
+    allowCountry: "jp"
+
+  - port: 3000
+    allowIP: "192.168.1.0/24"
+    allowInterface: "eth1"
+```
+
+#### `port` `proto`
+許可するポートとプロトコル
+
+#### `allowIP`
+許可するIPアドレス。`cloudflare`に設定するとCloudflareのIPのみ許可されます。
+
+#### `allowCountry` (v0.50以降のみ)
+接続を許可する国
+
+#### `allowInterface`
+接続を許可するインターフェイス
+
+### 注意
+`allow*`で複数の条件を同時に指定したときの挙動に注意してください。
+ - `allowIP`と`allowCountry`を同時に定義した場合、どちらかに該当すればアクセスは許可されます。
+ - `allowInterface`が設定されている場合、いかなる場合でも`allowInterface`を満たさなければアクセスは許可されません。
