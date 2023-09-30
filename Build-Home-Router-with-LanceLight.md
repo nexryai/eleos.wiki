@@ -2,6 +2,9 @@
 ### LanceLightでホームルーターを作成する (Japanese)
 ここでは`eno1`をWAN側、`eno2`に192.168.10.1を割り当てLAN側のインターフェースとして設定することが前提条件です。
 
+#### ！警告！
+IPv6を背後にあるデバイスにばら撒くようなルーターでLanceLightを使うことはサポートされていません。  
+LnaceLightでのIPv6対応は実験段階であり、現段階ではルーターの背後に存在するデバイスを適切に保護できません。
 
 #### Step1. Lanceの設定ファイルを作成する
 
@@ -56,4 +59,4 @@ router:
 `sudo llfctl apply`
 
 #### Step3. DHCPとDNSサーバーを構築する
-AdGuard Homeなどを使用しDHCPサーバーとDNSを建ててください。ここでは詳細な説明は省きますがAdGuard HomeのDHCP機能を使うと簡単です。
+AdGuard Homeなどを使用しDHCPサーバーとDNSを建ててください。ここでは詳細な説明は省きますがAdGuard HomeのDHCP機能を使うと簡単です。**IPv6アドレスをlanInterfaceの背後にあるデバイスに配布しないでください。現段階でのIPv6のパケットフィルタリングの実装は最低限です。**
