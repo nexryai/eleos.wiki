@@ -49,9 +49,9 @@ ports:
 
 router:
   configAsRouter: true
-  privateNetwork: "192.168.10.0/24"
+  privateNetworks: ["192.168.10.0/24"]
   wanInterface: "eno1"
-  lanInterface: "eno2"
+  lanInterfaces: ["eno2"]
   forceDNS: "192.168.10.1"
 ```
 
